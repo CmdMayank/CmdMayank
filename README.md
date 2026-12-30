@@ -1,85 +1,41 @@
-<!-- Animated header -->
-<img width="100%" src="./header.svg" alt="Mayank Sharma - AI and Full-Stack Developer" />
+<div align="center">
 
-<!-- Typing animation: edit the lines= values to change what is typed -->
-<p align="center">
-  <a href="https://github.com/CmdMayank">
-    <img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=600&size=22&duration=3000&pause=800&color=00E5FF&center=true&vCenter=true&width=700&lines=Building+intelligent+apps+that+solve+real+problems;Turning+ideas+into+AI-powered+products;Full-stack+by+day%2C+model-tinkerer+by+night;Currently+shipping+something+new+%F0%9F%9A%80" alt="Typing SVG" />
-  </a>
-</p>
+<img src="./ascii.svg" width="620" alt="Mayank Sharma"/>
 
-<p align="center">
-  <a href="https://linkedin.com/in/sharmamayankk"><img src="https://img.shields.io/badge/LinkedIn-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white" /></a>
-  <a href="https://instagram.com/aka.mayankkk"><img src="https://img.shields.io/badge/Instagram-E4405F?style=for-the-badge&logo=instagram&logoColor=white" /></a>
-  <img src="https://komarev.com/ghpvc/?username=CmdMayank&label=Profile%20views&color=00b8d4&style=for-the-badge" />
-</p>
+<img src="./stats.svg" width="620" alt="Contributions in the last year"/>
 
----
+[linkedin](https://linkedin.com/in/sharmamayankk) &nbsp;·&nbsp;
+[instagram](https://instagram.com/aka.mayankkk) &nbsp;·&nbsp;
+[github](https://github.com/CmdMayank)
 
-## 👨‍💻 About Me
+</div>
 
-```python
-class Mayank:
-    role      = "AI & Full-Stack Developer"
-    location  = "India 🇮🇳"
-    focus     = ["LLM apps", "Web platforms", "Cloud deployment"]
-    languages = ["Python", "C++", "Java", "C"]
-    fuel      = "chai ☕ + curiosity"
+<img src="./hd-about.svg" width="620" alt="about"/>
 
-    def current_mission(self):
-        return "Building intelligent applications that solve real-world problems."
-```
+> AI & full-stack developer from India.<br>
+> LLM apps, web platforms, cloud deployment.
 
-## 🔭 What I'm Up To
+I build intelligent applications that solve real-world problems.<br>
+Fuelled by chai and curiosity.
 
-| | |
-|---|---|
-| 🔨 **Building** | _your current project here_ |
-| 📚 **Learning** | _agents, RAG, fine-tuning, system design_ |
-| 🤝 **Open to** | collaborations, internships, open-source |
-| 💬 **Ask me about** | Python, AI/ML, full-stack, cloud deploys |
+<img src="./hd-stack.svg" width="620" alt="stack"/>
 
-## 🛠️ Tech Stack
+<samp>python &nbsp; javascript &nbsp; c++ &nbsp; java &nbsp; c &nbsp; typescript &nbsp; react &nbsp; node.js &nbsp; fastapi &nbsp; pytorch &nbsp; docker &nbsp; git &nbsp; gcp &nbsp; azure &nbsp; cloudflare &nbsp; vercel &nbsp; netlify</samp>
 
-<p align="center">
-  <img src="https://skillicons.dev/icons?i=cpp,c,java,py,ts,react,nodejs,fastapi,pytorch,docker,git,gcp,azure,cloudflare,vercel,netlify&perline=8" alt="tech stack" />
-</p>
+<img src="./hd-projects.svg" width="620" alt="projects"/>
 
-## 🐍 Contribution Snake
+<!-- projects:start -->
+Projects appear here after the first workflow run.
+<!-- projects:end -->
 
-<p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/CmdMayank/CmdMayank/output/github-contribution-grid-snake-dark.svg" />
-    <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/CmdMayank/CmdMayank/output/github-contribution-grid-snake.svg" />
-    <img alt="contribution snake" src="https://raw.githubusercontent.com/CmdMayank/CmdMayank/output/github-contribution-grid-snake-dark.svg" />
-  </picture>
-</p>
+<img src="./hd-stats.svg" width="620" alt="stats"/>
 
-## 📊 GitHub Stats
+<div align="center">
 
-<p align="center">
-  <img height="170" src="https://github-readme-stats.vercel.app/api?username=CmdMayank&show_icons=true&theme=tokyonight&hide_border=true&include_all_commits=true&count_private=true" />
-  <img height="170" src="https://github-readme-stats.vercel.app/api/top-langs/?username=CmdMayank&theme=tokyonight&hide_border=true&layout=compact&langs_count=8" />
-</p>
+<img src="./streak.svg" width="620" alt="Current and longest streak"/>
 
-<p align="center">
-  <img src="https://streak-stats.demolab.com/?user=CmdMayank&theme=tokyonight&hide_border=true" />
-</p>
+<img src="./langs.svg" width="620" alt="Top languages"/>
 
-## 🏆 Trophies
+<img src="./year.svg" width="620" alt="The year as a character map"/>
 
-<p align="center">
-  <img src="https://github-profile-trophy.vercel.app/?username=CmdMayank&theme=tokyonight&no-frame=true&no-bg=true&margin-w=6&column=7" />
-</p>
-
-## 💡 Dev Quote &amp; Joke (new on every refresh)
-
-<p align="center">
-  <img src="https://quotes-github-readme.vercel.app/api?type=horizontal&theme=tokyonight" />
-</p>
-<p align="center">
-  <img src="https://readme-jokes.vercel.app/api?theme=tokyonight&hideBorder" />
-</p>
-
-<!-- Animated footer -->
-<img width="100%" src="./footer.svg" alt="footer" />
+</div>
