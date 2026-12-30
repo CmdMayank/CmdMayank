@@ -11,6 +11,8 @@ LOGIN = os.environ.get("GH_LOGIN", "CmdMayank")
 HERO_NAME = "MAYANK"
 HIDE = set()          # repo names to keep out of "projects"
 MAX_PROJECTS = 4
+TAGLINES = ["building AI-powered products", "full-stack by day, model tinkerer by night",
+            "currently shipping something new"]
 W = 620
 FONT = "ui-monospace,SFMono-Regular,Menlo,Consolas,monospace"
 STYLE = ("<style>.i{fill:#424a53}.m{fill:#6e7681}.s{stroke:#6e7681}.r{stroke:#d0d7de}"
@@ -60,7 +62,51 @@ def heading(word):
     return svg(26, text(0, 18, word, 16, "i", 'font-weight="600"')
                + f'<line x1="{start:.0f}" y1="13" x2="{W}" y2="13" class="r"/>')
 
+def tagline():
+    """Lines that type themselves one after another, on a loop."""
+    total, body = len(TAGLINES) * 4, ""
+    for i, line in enumerate(TAGLINES):
+        line = "> " + line + "_"
+        w = len(line) * 15 * 0.6
+        x, a = (W - w) / 2, i * 4 / total
+        times = [0, a, a + 1.6 / total, a + 3.6 / total, a + 3.6 / total, 1]
+        widths = [0, 0, w, w, 0, 0]
+        body += (f'<clipPath id="t{i}"><rect x="{x:.1f}" y="4" width="0" height="24">'
+                 f'<animate attributeName="width" values="{";".join(f"{v:.1f}" for v in widths)}" '
+                 f'keyTimes="{";".join(f"{t:.4f}" for t in times)}" dur="{total}s" repeatCount="indefinite"/>'
+                 f'</rect></clipPath><g clip-path="url(#t{i})">'
+                 + text(f"{x:.1f}", 22, line, 15, "i", f'textLength="{w:.1f}"') + "</g>")
+    return svg(32, body)
+
+def extras(user, weeks):
+    repos = user["repositories"]["nodes"]
+    cells = [(len(repos), "public repos"),
+             (sum(r["stargazerCount"] for r in repos), "stars earned"),
+             (user["followers"]["totalCount"], "followers")]
+    body = "".join(
+        text(103 + i * 207, 38, v, 30, "i", 'font-weight="600" text-anchor="middle"')
+        + text(103 + i * 207, 58, label, 11, "m", 'text-anchor="middle"')
+        for i, (v, label) in enumerate(cells))
+    body += "".join(f'<line x1="{x}" y1="10" x2="{x}" y2="62" class="r"/>' for x in (207, 413))
+    out = {"numbers.svg": svg(70, body)}
+
+    days = [0] * 7
+    for w in weeks:
+        for d in w:
+            days[d["weekday"]] += d["contributionCount"]
+    peak = max(days) or 1
+    body = text(0, 14, "when I commit", 11)
+    for i, name in enumerate("sun mon tue wed thu fri sat".split()):
+        y = 38 + i * 20
+        n = round(days[i] / peak * 40)
+        body += (text(0, y, name, 12, "i")
+                 + typed(f"w{i}", 60, y, "|" * n or ".", 12, 0.2 + i * 0.08)
+                 + text(W, y, days[i], 12, "m", 'text-anchor="end"'))
+    out["week.svg"] = svg(166, body)
+    return out
+
 QUERY = """query($login:String!){user(login:$login){
+ followers{totalCount}
  contributionsCollection{contributionCalendar{totalContributions
    weeks{contributionDays{contributionCount weekday}}}}
  repositories(first:100,ownerAffiliations:OWNER,isFork:false,privacy:PUBLIC,
@@ -97,7 +143,7 @@ def graphics(user):
     weeks = [w["contributionDays"] for w in cal["weeks"]]
     counts = [d["contributionCount"] for w in weeks for d in w]
     weekly = [sum(d["contributionCount"] for d in w) for w in weeks]
-    out = {}
+    out = extras(user, weeks)
 
     peak = max(weekly) or 1
     step = W / max(len(weekly) - 1, 1)
@@ -166,9 +212,10 @@ def main():
     save("ascii.svg", banner()) if not os.path.exists("portrait.lock") else None
     for word in ("about", "stack", "projects", "stats"):
         save(f"hd-{word}.svg", heading(word))
+    save("tagline.svg", tagline())
     token = os.environ.get("GITHUB_TOKEN")
     if not token:
-        for n in ("stats", "streak", "langs", "year"):
+        for n in ("stats", "streak", "langs", "year", "numbers", "week"):
             save(f"{n}.svg", svg(40, text(0, 24, f"{n}: waiting for the first workflow run", 12)))
         return
     user = fetch(token)
