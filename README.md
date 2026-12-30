@@ -25,7 +25,16 @@ Fuelled by chai and curiosity.
 <img src="./hd-projects.svg" width="620" alt="projects"/>
 
 <!-- projects:start -->
-Projects appear here after the first workflow run.
+<b><a href="https://github.com/CmdMayank/Scheme-Sahayak">Scheme-Sahayak</a></b> &nbsp;·&nbsp; <samp>javascript, python, plpgsql</samp><br>
+A bilingual (Hindi / English), privacy-first assistant that tells citizens which government schemes they are likely eligible for, explains why in plain language, and hands them a printable document checklist.
+
+<b><a href="https://github.com/CmdMayank/CareerPivot">CareerPivot</a></b> &nbsp;·&nbsp; <samp>javascript, css, python</samp><br>
+AI-powered career roadmap platform that analyzes resumes, identifies skill gaps, and helps students move closer to their dream roles.
+
+<b><a href="https://github.com/CmdMayank/fightverse">fightverse</a></b> &nbsp;·&nbsp; <samp>javascript, css, html</samp>
+
+<b><a href="https://github.com/CmdMayank/FORGE">FORGE</a></b> &nbsp;·&nbsp; <samp>javascript, css, html</samp><br>
+Helping entrepreneurs evaluate, refine, and build better startup ideas using AI.
 <!-- projects:end -->
 
 <img src="./hd-stats.svg" width="620" alt="stats"/>
